@@ -1,0 +1,30 @@
+2026-06-16 16:40:52,885 | INFO | file_cache is only supported with oauth2client<4.0.0
+2026-06-16 16:41:56,439 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 16:41:56,895 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 16:41:57,436 | INFO | REPLIED | Niraya Khapangi <niraya.khapangi0231@gmail.com> | Greetings
+2026-06-16 16:52:58,731 | INFO | file_cache is only supported with oauth2client<4.0.0
+2026-06-16 16:54:04,043 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 16:54:04,092 | INFO | SKIPPED | Dinesh Sirmal <dsirmal@aasiiitech.com> | Testing
+2026-06-16 16:55:36,918 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 16:55:37,329 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 16:55:38,126 | INFO | REPLIED | Dinesh Sirmal <sirmaldinesh73@gmail.com> | Hello
+2026-06-16 20:05:37,305 | INFO | file_cache is only supported with oauth2client<4.0.0
+2026-06-16 20:07:44,513 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 20:07:44,589 | INFO | SKIPPED | Google <no-reply@accounts.google.com> | Security alert
+2026-06-16 20:07:45,912 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 20:07:45,918 | INFO | SKIPPED | Google <no-reply@accounts.google.com> | Security alert for abinashnathpandey056@gmail.com
+2026-06-16 20:08:48,022 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 20:08:48,828 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 20:08:49,751 | INFO | REPLIED | Abinash Nath Pandey <abinashnathpandey056@gmail.com> | Dynamic Website Development Proposal
+2026-06-16 20:18:56,339 | INFO | file_cache is only supported with oauth2client<4.0.0
+2026-06-16 20:20:02,433 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 20:20:03,041 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 20:20:03,680 | INFO | REPLIED | Abinash Nath Pandey <abinashnathpandey056@gmail.com> | Details of your ecommerce website
+2026-06-16 20:21:10,217 | INFO | file_cache is only supported with oauth2client<4.0.0
+2026-06-16 20:22:14,268 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 20:22:14,738 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 20:22:15,536 | INFO | REPLIED | Abinash Nath Pandey <abinashnathpandey056@gmail.com> | Re: Details of your ecommerce website
+2026-06-16 20:27:55,143 | INFO | file_cache is only supported with oauth2client<4.0.0
+2026-06-16 20:27:59,223 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 20:28:00,229 | INFO | HTTP Request: POST https://api.groq.com/openai/v1/chat/completions "HTTP/1.1 200 OK"
+2026-06-16 20:28:01,063 | INFO | REPLIED | Abinash Nath Pandey <abinashnathpandey056@gmail.com> | Re: Details of your ecommerce website
