@@ -1,13 +1,36 @@
+# Google Gmail API
 google-auth
 google-auth-oauthlib
 google-auth-httplib2
 google-api-python-client
+
+# LLM - Groq via LangChain
 langchain
 langchain-core
 langchain-groq
+
+# Attachment reading - PDF
 pypdf
 pymupdf
 pdfplumber 
+
+# Attachment reading - DOCX
 python-docx
+
+# Environment variables
 python-dotenv
+
+# Terminal UI
 rich
+
+# RAG - Vector Database
+chromadb
+
+# RAG - Embeddings
+sentence-transformers
+
+# RAG - Web Scraping
+beautifulsoup4
+requests
+
+
