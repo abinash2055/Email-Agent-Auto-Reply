@@ -5,7 +5,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
 
-# ── Attachment readers ──────────────────────────────────────────────────────
+# ── Attachment readers 
 
 def _read_pdf_bytes(data: bytes) -> str:
     # ── Method 1: PyMuPDF via temp file (most reliable) ──
@@ -220,7 +220,7 @@ def _extract_attachments(service, msg_id: str, payload: dict) -> list[dict]:
     return attachments
 
 
-# ── Body extraction ─────────────────────────────────────────────────────────
+# ── Body extraction 
 
 def _decode_body(data: str) -> str:
     """Base64url → plain string."""
@@ -274,7 +274,7 @@ def _extract_plain_body(payload: dict) -> str:
     return ""
 
 
-# ── Public API ──────────────────────────────────────────────────────────────
+# ── Public API 
 
 def get_unread_emails(service) -> list[dict]:
     results = service.users().messages().list(
@@ -289,7 +289,7 @@ def get_unread_emails(service) -> list[dict]:
         msg_data = service.users().messages().get(
             userId="me",
             id=msg["id"],
-            format="full"          # need full payload for body + attachments
+            format="full"     # need payload of body + attachments
         ).execute()
 
         payload = msg_data.get("payload", {})

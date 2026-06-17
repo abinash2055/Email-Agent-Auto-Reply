@@ -5,7 +5,7 @@ import html as html_lib
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage
 
-# ── LLM setup ───────────────────────────────────────────────────────────────
+# ── LLM setup 
 
 def get_llm():
     return ChatGroq(
@@ -14,7 +14,7 @@ def get_llm():
     )
 
 
-# ── No-reply / automated sender filter ─────────────────────────────────────
+# ── No-reply / automated sender filter 
 
 NO_REPLY_PATTERNS = [
     # Explicit no-reply prefixes
@@ -48,7 +48,7 @@ def is_no_reply(sender: str) -> bool:
     return bool(_NO_REPLY_RE.search(local_part_and_domain))
 
 
-# ── HTML template ────────────────────────────────────────────────────────────
+# ── HTML template 
 
 EMAIL_TEMPLATE = """
 <!DOCTYPE html>
@@ -187,7 +187,7 @@ def _build_attachment_section(attachments: list[dict]) -> str:
     """
 
 
-# ── Triage ───────────────────────────────────────────────────────────────────
+# ── Triage 
 
 def triage_email(email: dict) -> dict:
     """
@@ -252,7 +252,7 @@ Body: {email['body']}{attachment_note}
         return {"should_reply": True, "reason": "Parse error — defaulting to reply."}
 
 
-# ── Reply generation ─────────────────────────────────────────────────────────
+# ── Reply generation 
 
 def generate_reply(email: dict) -> str:
     """
@@ -309,7 +309,7 @@ Body: {email['body']}{attachment_context}
     return html
 
 
-# ── Plain-text preview (for terminal display) ────────────────────────────────
+# ── Plain-text preview (for terminal display) 
 
 def extract_plain_preview(html: str, max_chars: int = 300) -> str:
     """Strip HTML tags to get a readable terminal preview."""
