@@ -14,7 +14,7 @@ Automatically skips newsletters, marketing, OTPs, receipts, and system notificat
     - **Context Aware**: 
     Only uses information explicitly provided in the email thread.
     - **Professional Persona**: 
-    Signed as "Sandip" with a concise, polite tone.
+    Signed as "abinash" with a concise, polite tone.
 - **Robustness**: 
 Automatic re-authentication and error handling to ensure 24/7 operation.
 
@@ -45,7 +45,8 @@ Automatic re-authentication and error handling to ensure 24/7 operation.
 2. **Set up a virtual environment**:
    ```bash
    python -m venv agent
-   source agent/bin/activate  # On Windows: agent\Scripts\activate
+   source agent/bin/activate  
+   On Windows: agent\Scripts\activate
    ```
 
 3. **Install dependencies**:
