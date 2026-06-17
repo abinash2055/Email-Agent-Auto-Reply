@@ -3,6 +3,11 @@ google-auth-oauthlib
 google-auth-httplib2
 google-api-python-client
 langchain
+langchain-core
 langchain-groq
+pypdf
+pymupdf
+pdfplumber 
+python-docx
 python-dotenv
 rich
