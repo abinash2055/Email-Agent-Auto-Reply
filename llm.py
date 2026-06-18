@@ -4,6 +4,7 @@ import json
 import html as html_lib
 from langchain_groq import ChatGroq
 from langchain_core.messages import HumanMessage
+from rag import query_rag
 
 # ── LLM setup 
 
@@ -256,30 +257,51 @@ Body: {email['body']}{attachment_note}
 
 def generate_reply(email: dict) -> str:
     """
-    Generate an HTML reply. Attachment contents are injected into the prompt
-    so the LLM can reference them in its response.
+    Generate an HTML reply.
+    - Queries the RAG system first; injects retrieved knowledge as context.
+    - Falls back to attachment content and email body alone if no RAG match.
     """
     llm = get_llm()
 
+    # ── Attachment context 
     attachment_context = ""
     if email.get("attachments"):
         parts = []
         for att in email["attachments"]:
-            snippet = att["content"][:2000]   # cap per file to stay within context
+            snippet = att["content"][:2000]
             parts.append(f"--- File: {att['filename']} ---\n{snippet}")
         attachment_context = "\n\nATTACHMENT CONTENTS:\n" + "\n\n".join(parts)
 
+    # ── RAG context 
+    rag_result  = query_rag(email)
+    rag_context = ""
+    rag_note    = ""
+
+    if rag_result["context"]:
+        rag_context = f"""
+
+KNOWLEDGE BASE CONTEXT (retrieved from {rag_result["source"]}):
+Use this information to answer accurately. Prefer it over general knowledge.
+---
+{rag_result["context"]}
+---"""
+        domain_label = (rag_result["domain"] or "").capitalize()
+        rag_note = f" RAG context from {domain_label} knowledge base was used."
+        if rag_result["scraped"]:
+            rag_note += " (fresh scrape performed)"
+
     prompt = f"""
-You are a professional email writer.
+You are a professional email writer representing ASI Tech.
 
 You will receive an email that already requires a reply.
-If attachments are provided, acknowledge them and reference relevant details from their content.
+If a knowledge base context is provided, use it as your PRIMARY source of truth.
+If attachments are provided, acknowledge and reference them.
 
 CRITICAL RULES:
-* Use ONLY information from the email and attachments below.
-* NEVER invent facts, numbers, dates, or names.
+* Prefer information from the KNOWLEDGE BASE CONTEXT over general knowledge.
+* Use ONLY verified information — never invent facts, numbers, dates, or names.
 * NEVER use placeholders like [insert date].
-* If information is missing, ask a clarifying question instead of guessing.
+* If information is missing even after checking the knowledge base, ask a clarifying question.
 * Keep replies short, clear, and professional.
 * No unnecessary AI phrases.
 * Do NOT include a greeting or sign-off — those are added by the template.
@@ -291,9 +313,9 @@ Output: ONLY the reply body text (no greeting, no sign-off, no JSON, no explanat
 EMAIL DETAILS:
 From: {email['sender']}
 Subject: {email['subject']}
-Body: {email['body']}{attachment_context}
+Body: {email['body']}{attachment_context}{rag_context}
 """
-    response = llm.invoke([HumanMessage(content=prompt)])
+    response  = llm.invoke([HumanMessage(content=prompt)])
     body_text = response.content.strip()
 
     # Safely escape dynamic values before injecting into template
@@ -306,7 +328,7 @@ Body: {email['body']}{attachment_context}
         body=safe_body,
         attachment_section=att_section,
     )
-    return html
+    return html, rag_note
 
 
 # ── Plain-text preview (for terminal display) 

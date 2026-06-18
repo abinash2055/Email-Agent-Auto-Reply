@@ -104,10 +104,12 @@ def run_agent():
                     if should_reply:
                         console.print(f"[green]REPLY[/green] | {reason}")
 
-                        reply_html = generate_reply(email)
+                        reply_html, rag_note = generate_reply(email)
 
                         # Show plain-text preview in terminal (not raw HTML)
                         preview = extract_plain_preview(reply_html)
+                        if rag_note:
+                            console.print(f"[magenta]RAG[/magenta] | {rag_note}")
                         console.print(Panel(
                             preview,
                             title="Generated Reply (preview)",
@@ -116,7 +118,7 @@ def run_agent():
 
                         send_email(service, email["sender"], email["subject"], reply_html)
                         stats["replied"] += 1
-                        logging.info(f"REPLIED | {email['sender']} | {email['subject']}")
+                        logging.info(f"REPLIED | {email['sender']} | {email['subject']} | {rag_note}")
 
                     else:
                         console.print(f"[yellow]SKIP[/yellow] | {reason}")
