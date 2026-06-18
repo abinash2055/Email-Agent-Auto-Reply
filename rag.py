@@ -54,7 +54,7 @@ CHUNK_OVERLAP     = 80     # overlap between chunks
 TOP_K             = 4      # chunks to retrieve
 MIN_SCORE         = 0.35   # cosine similarity threshold (below = re-scrape)
 SCRAPE_TIMEOUT    = 15     # seconds per HTTP request
-MAX_PAGES         = 100     # max internal pages to crawl per site
+MAX_PAGES         = 100    # max internal pages to crawl per site
 CHROMA_PATH       = "./chroma_db"   # persisted on disk
 
 # ── Singleton helpers 
