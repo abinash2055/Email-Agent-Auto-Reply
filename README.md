@@ -45,8 +45,8 @@ Automatic re-authentication and error handling to ensure 24/7 operation.
 2. **Set up a virtual environment**:
    ```bash
    python -m venv agent
-   source agent/bin/activate  
-   On Windows: agent\Scripts\activate
+   On Linux/MacOS : source agent/bin/activate  
+   On Windows : agent\Scripts\activate
    ```
 
 3. **Install dependencies**:
